@@ -219,3 +219,18 @@
 
   <script>
     function copyLoadstring() {
+      const text = document.getElementById("loadstringText").innerText;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "✓ COPIED!";
+      btn.style.background = "linear-gradient(90deg, #34d399, #10b981)";
+      btn.style.boxShadow = "0 6px 22px rgba(52, 211, 153, 0.5)";
+      setTimeout(() => {
+        btn.textContent = "COPY";
+        btn.style.background = "linear-gradient(90deg, #38bdf8, #818cf8)";
+        btn.style.boxShadow = "0 6px 20px rgba(56, 189, 248, 0.35)";
+      }, 1800);
+    }
+  </script>
+</body>
+</html>
