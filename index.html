@@ -10,9 +10,8 @@
   body {
     min-height: 100vh; display: flex; align-items: center; justify-content: center;
     background: #06080f; color: #f8fafc; font-family: 'Inter', system-ui, sans-serif;
-    padding: 20px; overflow: hidden; position: relative;
+    padding: 28px 16px; position: relative; overflow-x: hidden;
   }
-  /* Animated cyber grid & glowing background orbs */
   .grid-bg {
     position: fixed; inset: 0; pointer-events: none;
     background-image: linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
@@ -28,9 +27,8 @@
   .orb-2 { width: 340px; height: 340px; background: #8b5cf6; bottom: -80px; right: -60px; animation-delay: -4s; }
   @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(35px, 25px) scale(1.12); } }
 
-  /* Animated gradient border wrapper */
   .card-wrap {
-    position: relative; width: 100%; max-width: 560px; padding: 2px; border-radius: 20px;
+    position: relative; width: 100%; max-width: 680px; padding: 2px; border-radius: 20px;
     background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899, #38bdf8);
     background-size: 300% 300%; animation: borderGlow 6s linear infinite;
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(56, 189, 248, 0.18);
@@ -39,7 +37,7 @@
 
   .card {
     background: rgba(12, 15, 26, 0.94); backdrop-filter: blur(18px);
-    border-radius: 18px; padding: 32px 28px;
+    border-radius: 18px; padding: 30px 26px;
   }
   .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
   h1 {
@@ -58,9 +56,9 @@
   }
   @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.5; } }
 
-  .script-label {
+  .section-label {
     font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
-    color: #94a3b8; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+    color: #94a3b8; margin-bottom: 10px;
   }
   .code-box {
     width: 100%; background: #070910; border: 1px solid rgba(148, 163, 184, 0.18);
@@ -68,16 +66,79 @@
     font-family: 'JetBrains Mono', monospace; font-size: 13px;
     overflow-x: auto; white-space: nowrap; box-shadow: inset 0 2px 10px rgba(0,0,0,0.6);
   }
-  .btn-row { display: flex; justify-content: flex-end; margin-top: 16px; }
+  .btn-row { display: flex; justify-content: flex-end; margin-top: 14px; }
   button {
-    position: relative; overflow: hidden; border: none; border-radius: 10px;
-    padding: 12px 26px; font-weight: 900; font-size: 13px; letter-spacing: 0.8px;
-    color: #050811; background: linear-gradient(90deg, #38bdf8, #818cf8);
+    border: none; border-radius: 10px; padding: 11px 26px; font-weight: 900;
+    font-size: 13px; letter-spacing: 0.8px; color: #050811;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
     cursor: pointer; transition: transform 0.15s ease, box-shadow 0.2s ease;
     box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
   }
   button:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(56, 189, 248, 0.55); }
   button:active { transform: scale(0.96); }
+
+  .divider {
+    height: 1px; background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.22), transparent);
+    margin: 26px 0 20px;
+  }
+
+  /* Menu Preview Cards */
+  .previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .shot {
+    border-radius: 14px; overflow: hidden; border: 1px solid rgba(252, 226, 196, 0.35);
+    background: linear-gradient(180deg, #a88088 0%, #5c6280 50%, #223058 100%);
+    position: relative; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+  .shot-cap {
+    background: rgba(15, 20, 36, 0.88); padding: 8px 12px; font-size: 11px;
+    font-weight: 700; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; justify-content: space-between;
+  }
+
+  /* Mockup 1: Kryo's Menu UI */
+  .mock-ui { padding: 12px; height: 220px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+  .mock-top {
+    background: rgba(38, 44, 72, 0.78); border-radius: 10px; padding: 7px 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #fce2c4; font-weight: 900; font-size: 13px;
+  }
+  .mock-win-btns { display: flex; gap: 4px; }
+  .mock-win-btns span {
+    width: 16px; height: 16px; border-radius: 4px; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 10px; color: #fff;
+  }
+  .mock-tabs { display: flex; gap: 3px; background: rgba(32, 40, 68, 0.75); padding: 3px; border-radius: 8px; }
+  .mock-tabs span {
+    flex: 1; text-align: center; font-size: 8px; font-weight: 800; padding: 4px 0;
+    border-radius: 5px; color: #f0ebe6;
+  }
+  .mock-tabs span.active { background: #fce2c4; color: #223058; }
+  .mock-row {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(34, 44, 74, 0.72); border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #fff;
+  }
+  .mock-row.on { background: rgba(224, 142, 115, 0.88); border-color: #fce2c4; }
+
+  /* Mockup 2: Dusk-Reef Loading Screen */
+  .mock-loader {
+    height: 220px; position: relative; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end; overflow: hidden;
+  }
+  .sunbeam {
+    position: absolute; top: -20%; width: 55px; height: 150%;
+    background: rgba(255,255,255,0.07); transform: rotate(14deg);
+  }
+  .ring-bubble {
+    position: absolute; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.45);
+  }
+  .wm-text {
+    font-size: 46px; font-weight: 900; letter-spacing: -1px; line-height: 1;
+    background: linear-gradient(180deg, rgba(255,255,255,0.18) 35%, #fce2c4 35%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  .wm-pct { font-size: 12px; font-weight: 800; color: #fce2c4; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -92,29 +153,69 @@
         <div class="badge"><span class="dot"></span>Scripts available: 1</div>
       </div>
 
-      <div class="script-label">✦ Kryo's Menu — Loadstring</div>
+      <div class="section-label">✦ Kryo's Menu — Loadstring</div>
       <div class="code-box" id="loadstringText">loadstring(game:HttpGet("YOUR_RAW_URL_HERE"))()</div>
 
       <div class="btn-row">
         <button id="copyBtn" onclick="copyLoadstring()">COPY</button>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label">✦ Menu Preview</div>
+
+      <div class="previews">
+        <!-- Preview 1: Kryo's Menu UI -->
+        <div class="shot">
+          <div class="mock-ui">
+            <div class="mock-top">
+              <span>Kryo's Menu</span>
+              <div class="mock-win-btns">
+                <span style="background:#40486c">-</span>
+                <span style="background:#d67a62">X</span>
+              </div>
+            </div>
+            <div class="mock-tabs">
+              <span class="active">Players</span>
+              <span>Admin</span>
+              <span>Troll</span>
+              <span>Visuals</span>
+              <span>World</span>
+              <span>Misc</span>
+              <span>Lang</span>
+            </div>
+            <div class="mock-row on"><span>Speed • ON</span><span>50</span></div>
+            <div class="mock-row"><span>Jump • OFF</span><span>100</span></div>
+            <div class="mock-row on"><span>Infinite Jump • ON</span><span>i</span></div>
+          </div>
+          <div class="shot-cap"><span>Kryo's Menu UI</span><span>7 Categories</span></div>
+        </div>
+
+        <!-- Preview 2: Dusk-Reef Loading Screen -->
+        <div class="shot">
+          <div class="mock-loader">
+            <div class="sunbeam" style="left:18%"></div>
+            <div class="sunbeam" style="left:58%"></div>
+            <div class="ring-bubble" style="width:14px;height:14px;top:22%;left:24%"></div>
+            <div class="ring-bubble" style="width:18px;height:18px;top:36%;right:28%"></div>
+            <div class="ring-bubble" style="width:10px;height:10px;top:48%;left:45%"></div>
+            <svg style="position:absolute;top:26%;left:18%;width:52px;height:24px" viewBox="0 0 74 34">
+              <polygon points="16,17 2,6 6,17 2,28" fill="#c4735c"/>
+              <ellipse cx="40" cy="17" rx="22" ry="9" fill="#e08e73"/>
+              <circle cx="54" cy="15" r="2" fill="#1c202c"/>
+            </svg>
+            <svg style="position:absolute;top:42%;right:16%;width:46px;height:22px;transform:scaleX(-1)" viewBox="0 0 74 34">
+              <polygon points="16,17 2,6 6,17 2,28" fill="#b89852"/>
+              <ellipse cx="40" cy="17" rx="22" ry="9" fill="#daba6c"/>
+              <circle cx="54" cy="15" r="2" fill="#1c202c"/>
+            </svg>
+            <div class="wm-pct">65%</div>
+            <div class="wm-text">KryoMenu</div>
+          </div>
+          <div class="shot-cap"><span>Animated Reef Loader</span><span>PC & Mobile</span></div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
     function copyLoadstring() {
-      const text = document.getElementById("loadstringText").innerText;
-      navigator.clipboard.writeText(text);
-      const btn = document.getElementById("copyBtn");
-      btn.textContent = "✓ COPIED!";
-      btn.style.background = "linear-gradient(90deg, #34d399, #10b981)";
-      btn.style.boxShadow = "0 6px 22px rgba(52, 211, 153, 0.5)";
-      setTimeout(() => {
-        btn.textContent = "COPY";
-        btn.style.background = "linear-gradient(90deg, #38bdf8, #818cf8)";
-        btn.style.boxShadow = "0 6px 20px rgba(56, 189, 248, 0.35)";
-      }, 1800);
-    }
-  </script>
-</body>
-</html>
