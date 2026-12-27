@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kryo' Scipts</title>
+<style>
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #0b0d14; color: #f1f5f9; padding: 20px;
+  }
+  .container {
+    width: 100%; max-width: 540px; background: #131724;
+    border: 1px solid #232a3d; border-radius: 16px; padding: 28px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  }
+  h1 { margin: 0 0 12px; font-size: 28px; letter-spacing: -0.5px; color: #ffffff; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #38bdf8; padding: 6px 14px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; margin-bottom: 22px;
+  }
+  .dot { width: 8px; height: 8px; background: #38bdf8; border-radius: 50%; }
+  .code-box {
+    width: 100%; background: #090b10; border: 1px solid #262e42;
+    border-radius: 10px; padding: 14px 16px; color: #a5f3fc;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px; overflow-x: auto; white-space: nowrap;
+  }
+  .btn-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+  button {
+    background: #38bdf8; color: #090b10; border: none; border-radius: 8px;
+    padding: 10px 22px; font-weight: 800; font-size: 13px; letter-spacing: 0.5px;
+    cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
+  }
+  button:hover { background: #7dd3fc; }
+  button:active { transform: scale(0.96); }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Kryo' Scipts</h1>
+    <div class="badge"><span class="dot"></span>Script avaible: 1</div>
+
+    <div class="code-box" id="loadstringText">loadstring(game:HttpGet("https://gist.githubusercontent.com/KryoV4/05f421302d2c73ca330aa6b8f4e638b4/raw/4448ea12c6d04f3753ba507c5de75d5e76d32cbf/KryoMenu.lua"))()</div>
+
+    <div class="btn-row">
+      <button id="copyBtn" onclick="copyLoadstring()">COPY</button>
+    </div>
+  </div>
+
+  <script>
+    function copyLoadstring() {
+      const text = document.getElementById("loadstringText").innerText;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "COPIED!";
+      btn.style.background = "#4ade80";
+      setTimeout(() => {
+        btn.textContent = "COPY";
+        btn.style.background = "#38bdf8";
+      }, 1800);
+    }
+  </script>
+</body>
+</html>
