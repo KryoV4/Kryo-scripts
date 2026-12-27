@@ -3,51 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kryo' Scipts</title>
+<title>Kryo' Scripts</title>
 <style>
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  @import url('https://googleapis.com');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: #0b0d14; color: #f1f5f9; padding: 20px;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #06080f; color: #f8fafc; font-family: 'Inter', system-ui, sans-serif;
+    padding: 20px; overflow: hidden; position: relative;
   }
-  .container {
-    width: 100%; max-width: 540px; background: #131724;
-    border: 1px solid #232a3d; border-radius: 16px; padding: 28px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  /* Animated cyber grid & glowing background orbs */
+  .grid-bg {
+    position: fixed; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    background-size: 38px 38px;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
   }
-  h1 { margin: 0 0 12px; font-size: 28px; letter-spacing: -0.5px; color: #ffffff; }
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.45;
+    pointer-events: none; animation: float 9s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 320px; height: 320px; background: #0ea5e9; top: -60px; left: -60px; }
+  .orb-2 { width: 340px; height: 340px; background: #8b5cf6; bottom: -80px; right: -60px; animation-delay: -4s; }
+  @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(35px, 25px) scale(1.12); } }
+
+  /* Animated gradient border wrapper */
+  .card-wrap {
+    position: relative; width: 100%; max-width: 560px; padding: 2px; border-radius: 20px;
+    background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899, #38bdf8);
+    background-size: 300% 300%; animation: borderGlow 6s linear infinite;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(56, 189, 248, 0.18);
+  }
+  @keyframes borderGlow { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+
+  .card {
+    background: rgba(12, 15, 26, 0.94); backdrop-filter: blur(18px);
+    border-radius: 18px; padding: 32px 28px;
+  }
+  .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  h1 {
+    font-size: 30px; font-weight: 900; letter-spacing: -0.8px;
+    background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 50%, #c084fc 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
   .badge {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #38bdf8; padding: 6px 14px; border-radius: 999px;
-    font-size: 14px; font-weight: 600; margin-bottom: 22px;
+    background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7dd3fc; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
   }
-  .dot { width: 8px; height: 8px; background: #38bdf8; border-radius: 50%; }
+  .dot {
+    width: 8px; height: 8px; background: #22d3ee; border-radius: 50%;
+    box-shadow: 0 0 10px #22d3ee; animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.5; } }
+
+  .script-label {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
+    color: #94a3b8; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
   .code-box {
-    width: 100%; background: #090b10; border: 1px solid #262e42;
-    border-radius: 10px; padding: 14px 16px; color: #a5f3fc;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 13px; overflow-x: auto; white-space: nowrap;
+    width: 100%; background: #070910; border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 12px; padding: 16px; color: #67e8f9;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    overflow-x: auto; white-space: nowrap; box-shadow: inset 0 2px 10px rgba(0,0,0,0.6);
   }
-  .btn-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .btn-row { display: flex; justify-content: flex-end; margin-top: 16px; }
   button {
-    background: #38bdf8; color: #090b10; border: none; border-radius: 8px;
-    padding: 10px 22px; font-weight: 800; font-size: 13px; letter-spacing: 0.5px;
-    cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
+    position: relative; overflow: hidden; border: none; border-radius: 10px;
+    padding: 12px 26px; font-weight: 900; font-size: 13px; letter-spacing: 0.8px;
+    color: #050811; background: linear-gradient(90deg, #38bdf8, #818cf8);
+    cursor: pointer; transition: transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
   }
-  button:hover { background: #7dd3fc; }
+  button:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(56, 189, 248, 0.55); }
   button:active { transform: scale(0.96); }
 </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Kryo' Scipts</h1>
-    <div class="badge"><span class="dot"></span>Script avaible: 1</div>
+  <div class="grid-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
 
-    <div class="code-box" id="loadstringText">loadstring(game:HttpGet("https://gist.githubusercontent.com/KryoV4/05f421302d2c73ca330aa6b8f4e638b4/raw/4448ea12c6d04f3753ba507c5de75d5e76d32cbf/KryoMenu.lua"))()</div>
+  <div class="card-wrap">
+    <div class="card">
+      <div class="header">
+        <h1>Kryo' Scripts</h1>
+        <div class="badge"><span class="dot"></span>Scripts available: 1</div>
+      </div>
 
-    <div class="btn-row">
-      <button id="copyBtn" onclick="copyLoadstring()">COPY</button>
+      <div class="script-label">✦ Kryo's Menu — Loadstring</div>
+      <div class="code-box" id="loadstringText">loadstring(game:HttpGet("YOUR_RAW_URL_HERE"))()</div>
+
+      <div class="btn-row">
+        <button id="copyBtn" onclick="copyLoadstring()">COPY</button>
+      </div>
     </div>
   </div>
 
@@ -56,11 +106,13 @@
       const text = document.getElementById("loadstringText").innerText;
       navigator.clipboard.writeText(text);
       const btn = document.getElementById("copyBtn");
-      btn.textContent = "COPIED!";
-      btn.style.background = "#4ade80";
+      btn.textContent = "✓ COPIED!";
+      btn.style.background = "linear-gradient(90deg, #34d399, #10b981)";
+      btn.style.boxShadow = "0 6px 22px rgba(52, 211, 153, 0.5)";
       setTimeout(() => {
         btn.textContent = "COPY";
-        btn.style.background = "#38bdf8";
+        btn.style.background = "linear-gradient(90deg, #38bdf8, #818cf8)";
+        btn.style.boxShadow = "0 6px 20px rgba(56, 189, 248, 0.35)";
       }, 1800);
     }
   </script>
